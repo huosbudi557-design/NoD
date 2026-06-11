@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>سينما لايت هاوس — ضوء في عالم الأفلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Tajawal:wght@300;400;500;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#070710;
+  --deep:#0d0d1f;
+  --surface:#13132b;
+  --card:#161628;
+  --border:#252545;
+  --gold:#C8A96E;
+  --gold2:#e8c98e;
+  --blue:#3B2EFF;
+  --violet:#8A2BE2;
+  --white:#F2F0EC;
+  --muted:#7070A0;
+  --danger:#FF3B5C;
+  --green:#00E5A0;
+}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--white);font-family:'Tajawal',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:70px;
+  background:linear-gradient(to bottom,rgba(7,7,16,.97) 0%,rgba(7,7,16,.6) 80%,transparent 100%);
+  backdrop-filter:blur(12px);
+  transition:background .3s;
+}
+.nav-logo{
+  font-family:'Cinzel',serif;font-size:1.35rem;font-weight:900;
+  color:var(--white);text-decoration:none;letter-spacing:3px;
+  display:flex;align-items:center;gap:.6rem;
+}
+.nav-logo .lighthouse-icon{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  clip-path:polygon(50% 0%,80% 30%,100% 100%,0% 100%,20% 30%);
+  position:relative;
+  animation:glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{filter:drop-shadow(0 0 6px var(--gold))}
+  50%{filter:drop-shadow(0 0 18px var(--gold2))}
+}
+.nav-logo span{color:var(--gold)}
+.nav-center{display:flex;gap:2.5rem;list-style:none}
+.nav-center a{
+  color:var(--muted);text-decoration:none;font-size:.88rem;
+  font-weight:600;letter-spacing:.5px;transition:color .2s;position:relative;
+}
+.nav-center a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);transform:scaleX(0);
+  transition:transform .2s;transform-origin:right;
+}
+.nav-center a:hover{color:var(--white)}
+.nav-center a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-center a.active{color:var(--gold)}
+.nav-center a.active::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:40px;
+  padding:.4rem 1rem;transition:border-color .2s,background .2s;
+}
+.search-box:focus-within{border-color:var(--gold);background:rgba(200,169,110,.07)}
+.search-box input{
+  background:none;border:none;outline:none;
+  color:var(--white);font-family:'Tajawal',sans-serif;
+  font-size:.88rem;width:160px;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-box button{background:none;border:none;cursor:pointer;color:var(--gold);font-size:.95rem;padding:0;line-height:1}
+.btn-sub{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;border:none;border-radius:30px;
+  padding:.45rem 1.3rem;font-family:'Tajawal',sans-serif;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:opacity .2s,transform .15s;letter-spacing:.5px;
+}
+.btn-sub:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-backdrop{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,#1a0f3a 0%,var(--void) 70%);
+}
+/* Lighthouse beam */
+.beam{
+  position:absolute;top:0;right:15%;
+  width:3px;height:100vh;
+  background:linear-gradient(to bottom,rgba(200,169,110,.9),rgba(200,169,110,.2),transparent);
+  transform-origin:top center;
+  animation:sweep 8s ease-in-out infinite;
+  filter:blur(1px);
+}
+.beam::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:60px solid transparent;
+  border-right:60px solid transparent;
+  border-top:100vh solid rgba(200,169,110,.04);
+  filter:blur(4px);
+}
+@keyframes sweep{
+  0%,100%{transform:rotate(-15deg);opacity:.7}
+  50%{transform:rotate(15deg);opacity:1}
+}
+.hero-noise{
+  position:absolute;inset:0;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 6rem;max-width:850px;
+  animation:heroIn 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes heroIn{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.75rem;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.5rem;
+  padding:.4rem 1rem;border:1px solid rgba(200,169,110,.3);border-radius:30px;
+  background:rgba(200,169,110,.07);
+}
+.hero-h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.5rem,5.5vw,4.8rem);
+  font-weight:900;line-height:1.08;
+  margin-bottom:1.5rem;
+  letter-spacing:1px;
+}
+.hero-h1 .line2{
+  display:block;
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.1rem;color:var(--muted);
+  line-height:1.8;max-width:520px;margin-bottom:2.5rem;
+  font-weight:400;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;border-radius:6px;
+  padding:.85rem 2rem;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:800;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none;letter-spacing:.5px;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(200,169,110,.35)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:transparent;
+  color:var(--white);border:1px solid var(--border);border-radius:6px;
+  padding:.85rem 2rem;font-family:'Tajawal',sans-serif;
+  font-size:1rem;font-weight:600;cursor:pointer;
+  transition:border-color .2s,color .2s;text-decoration:none;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3.5rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.stat-item{}
+.stat-num{
+  font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;
+  color:var(--gold);display:block;line-height:1;
+}
+.stat-lbl{font-size:.78rem;color:var(--muted);letter-spacing:1px;margin-top:.3rem;display:block}
+
+/* Floating movie cards in hero */
+.hero-movies{
+  position:absolute;right:0;top:0;bottom:0;width:45%;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;overflow:hidden;
+}
+.float-cards{
+  position:relative;width:360px;height:480px;
+}
+.float-card{
+  position:absolute;border-radius:12px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.8);
+  border:1px solid rgba(255,255,255,.08);
+  transition:transform .3s;
+}
+.float-card img{width:100%;height:100%;object-fit:cover;display:block}
+.float-card:nth-child(1){
+  width:200px;height:290px;top:50px;right:80px;
+  transform:rotate(6deg);
+  animation:float1 6s ease-in-out infinite;
+  background:var(--surface);
+}
+.float-card:nth-child(2){
+  width:170px;height:250px;top:130px;right:280px;
+  transform:rotate(-4deg);z-index:2;
+  animation:float2 8s ease-in-out infinite;
+  background:var(--card);
+}
+.float-card:nth-child(3){
+  width:140px;height:200px;bottom:60px;right:60px;
+  transform:rotate(2deg);z-index:3;
+  animation:float3 7s ease-in-out infinite;
+  background:var(--surface);
+}
+@keyframes float1{0%,100%{transform:rotate(6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-15px)}}
+@keyframes float2{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-10px)}}
+@keyframes float3{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-12px)}}
+
+/* ── SECTIONS ── */
+.section{padding:5rem 3rem}
+.section-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2.5rem;
+}
+.section-hd-left{display:flex;align-items:baseline;gap:1rem}
+.section-title{
+  font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;
+  letter-spacing:1px;
+}
+.section-badge{
+  font-size:.7rem;letter-spacing:2px;font-weight:700;
+  text-transform:uppercase;color:var(--void);
+  background:var(--gold);border-radius:3px;
+  padding:.2rem .6rem;
+}
+.see-all{
+  font-size:.78rem;letter-spacing:1.5px;font-weight:700;
+  text-transform:uppercase;color:var(--gold);
+  text-decoration:none;transition:opacity .2s;display:flex;align-items:center;gap:.3rem;
+}
+.see-all:hover{opacity:.7}
+
+/* ── MOVIE ROW (horizontal scroll) ── */
+.row-wrap{overflow:hidden;position:relative}
+.row-wrap::after{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:80px;
+  background:linear-gradient(to right,var(--void),transparent);
+  pointer-events:none;z-index:5;
+}
+.row-wrap::before{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:80px;
+  background:linear-gradient(to left,var(--void),transparent);
+  pointer-events:none;z-index:5;
+}
+.movies-row{
+  display:flex;gap:1.2rem;overflow-x:auto;padding:1rem .5rem 2rem;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+  scroll-snap-type:x mandatory;
+}
+.movies-row::-webkit-scrollbar{height:4px}
+.movies-row::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MOVIE CARD ── */
+.mcard{
+  flex:0 0 170px;scroll-snap-align:start;
+  background:var(--card);border-radius:10px;overflow:hidden;
+  cursor:pointer;border:1px solid var(--border);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;
+  position:relative;
+}
+.mcard:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 25px 50px rgba(0,0,0,.7),0 0 0 1px rgba(200,169,110,.3);
+  border-color:rgba(200,169,110,.3);
+  z-index:10;
+}
+.mcard-poster{
+  width:100%;aspect-ratio:2/3;object-fit:cover;display:block;
+  background:var(--surface);
+}
+.mcard-poster-ph{
+  width:100%;aspect-ratio:2/3;
+  background:linear-gradient(135deg,var(--surface),var(--card));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:var(--border);
+}
+.mcard-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,7,16,.95) 0%,rgba(7,7,16,.5) 40%,transparent 65%);
+  opacity:0;transition:opacity .3s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;
+}
+.mcard:hover .mcard-overlay{opacity:1}
+.mcard-play{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--gold);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;margin:0 auto 1rem;
+  box-shadow:0 0 20px rgba(200,169,110,.5);
+}
+.mcard-info{padding:.8rem}
+.mcard-title{
+  font-size:.88rem;font-weight:700;line-height:1.3;
+  margin-bottom:.4rem;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.mcard-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.mcard-year{font-size:.75rem;color:var(--muted)}
+.mcard-rating{
+  display:flex;align-items:center;gap:.2rem;
+  font-size:.78rem;font-weight:700;color:var(--gold);
+}
+.mcard-rating svg{width:10px;height:10px;fill:var(--gold)}
+
+/* ── GRID VIEW ── */
+.movies-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:1.5rem;
+}
+
+/* ── GENRE PILLS ── */
+.genres-scroll{
+  display:flex;gap:.75rem;overflow-x:auto;padding-bottom:.5rem;
+  margin-bottom:2rem;scrollbar-width:none;
+}
+.genres-scroll::-webkit-scrollbar{display:none}
+.genre-pill{
+  flex:0 0 auto;padding:.45rem 1.2rem;
+  border-radius:30px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Tajawal',sans-serif;font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.genre-pill:hover{border-color:var(--gold);color:var(--gold)}
+.genre-pill.active{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* ── FEATURED (big card) ── */
+.featured-section{padding:3rem}
+.featured-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:auto;gap:1.5rem;
+}
+.featured-main{
+  grid-column:1/3;grid-row:1/3;
+  border-radius:16px;overflow:hidden;position:relative;cursor:pointer;
+  aspect-ratio:16/10;
+  background:var(--card);border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s;
+}
+.featured-main:hover{transform:scale(1.01);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.featured-main img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-main-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,7,16,.95) 0%,rgba(7,7,16,.4) 50%,transparent 75%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;
+}
+.featured-main-title{
+  font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;
+  margin-bottom:.5rem;
+}
+.featured-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.featured-rating{color:var(--gold);font-weight:700;font-size:.9rem}
+.featured-year,.featured-genre{color:var(--muted);font-size:.85rem}
+.featured-sub{
+  grid-column:3;border-radius:16px;overflow:hidden;
+  position:relative;cursor:pointer;background:var(--card);
+  border:1px solid var(--border);transition:transform .25s,box-shadow .25s;
+}
+.featured-sub:hover{transform:scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.featured-sub img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-sub-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,7,16,.9),transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;
+}
+.featured-sub-title{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+
+/* ── PRICING ── */
+#pricing{padding:6rem 3rem;background:linear-gradient(to bottom,var(--void),#0d0820,var(--void))}
+.pricing-eyebrow{
+  text-align:center;font-size:.75rem;letter-spacing:4px;
+  font-weight:700;text-transform:uppercase;color:var(--gold);
+  margin-bottom:.8rem;
+}
+.pricing-title{
+  font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900;text-align:center;margin-bottom:.8rem;
+}
+.pricing-sub{
+  text-align:center;color:var(--muted);font-size:1rem;
+  max-width:500px;margin:0 auto 4rem;line-height:1.7;
+}
+.pricing-toggle{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin-bottom:3.5rem;
+}
+.toggle-label{font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer}
+.toggle-label.active{color:var(--white)}
+.toggle-switch{
+  position:relative;width:52px;height:28px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:30px;cursor:pointer;transition:background .3s;
+}
+.toggle-switch.on{background:linear-gradient(135deg,var(--blue),var(--violet))}
+.toggle-knob{
+  position:absolute;top:3px;right:3px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--white);transition:right .3s;
+}
+.toggle-switch.on .toggle-knob{right:calc(100% - 23px)}
+.save-badge{
+  background:var(--green);color:#000;font-size:.7rem;
+  font-weight:800;padding:.2rem .6rem;border-radius:20px;
+  letter-spacing:.5px;
+}
+.plans{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;max-width:1000px;margin:0 auto;
+}
+.plan{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:2.5rem 2rem;position:relative;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.plan.featured-plan{
+  border-color:var(--gold);
+  background:linear-gradient(160deg,#161628,#1c1535);
+  box-shadow:0 0 0 1px rgba(200,169,110,.2),0 20px 50px rgba(59,46,255,.15);
+}
+.plan-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-size:.72rem;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:.3rem 1.2rem;border-radius:20px;white-space:nowrap;
+}
+.plan-name{
+  font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;
+  margin-bottom:.4rem;color:var(--muted);letter-spacing:1px;
+}
+.plan.featured-plan .plan-name{color:var(--gold)}
+.plan-price{
+  font-family:'Cinzel',serif;margin:1rem 0;
+  display:flex;align-items:baseline;gap:.3rem;
+}
+.plan-amount{font-size:3rem;font-weight:900;line-height:1}
+.plan-currency{font-size:1.2rem;color:var(--muted);margin-top:.5rem}
+.plan-period{font-size:.85rem;color:var(--muted)}
+.plan-divider{height:1px;background:var(--border);margin:1.5rem 0}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.85rem;margin-bottom:2rem}
+.plan-features li{
+  display:flex;align-items:center;gap:.75rem;
+  font-size:.9rem;color:var(--muted);
+}
+.plan-features li.included{color:var(--white)}
+.feature-check{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+}
+.feature-check.yes{background:rgba(0,229,160,.15);color:var(--green)}
+.feature-check.no{background:rgba(255,255,255,.05);color:var(--border)}
+.plan-cta{
+  width:100%;padding:.9rem;border-radius:8px;
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:all .2s;letter-spacing:.5px;
+}
+.plan-cta.ghost{background:transparent;border:1px solid var(--border);color:var(--white)}
+.plan-cta.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.plan-cta.primary{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;
+}
+.plan-cta.primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.88);backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--deep);border:1px solid var(--border);
+  border-radius:16px;max-width:780px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  transform:scale(.95) translateY(20px);transition:transform .3s;
+}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0)}
+.modal-banner{
+  width:100%;height:300px;object-fit:cover;
+  display:block;border-radius:16px 16px 0 0;
+  background:var(--surface);
+}
+.modal-body{padding:2rem}
+.modal-title{
+  font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;
+  margin-bottom:.75rem;line-height:1.2;
+}
+.modal-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.mbadge{
+  padding:.3rem .85rem;border-radius:20px;
+  font-size:.75rem;font-weight:700;letter-spacing:.5px;
+}
+.mbadge-gold{background:rgba(200,169,110,.12);color:var(--gold);border:1px solid rgba(200,169,110,.3)}
+.mbadge-dark{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.mbadge-blue{background:rgba(59,46,255,.15);color:#9090ff;border:1px solid rgba(59,46,255,.3)}
+.modal-overview{color:#9090b0;line-height:1.85;font-size:.96rem}
+.modal-close-btn{
+  position:absolute;top:1rem;left:1rem;
+  background:rgba(0,0,0,.6);border:1px solid var(--border);
+  color:var(--white);border-radius:50%;width:38px;height:38px;
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close-btn:hover{background:var(--danger)}
+.modal-inner-wrap{position:relative}
+
+/* ── LOADER ── */
+.loader-wrap{display:flex;justify-content:center;align-items:center;padding:4rem;grid-column:1/-1}
+.spinner{
+  width:40px;height:40px;border-radius:50%;
+  border:3px solid var(--border);border-top-color:var(--gold);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:.75rem;
+  transform:translateY(100px);opacity:0;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  max-width:320px;
+}
+#toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1.3rem}
+.toast-msg{font-size:.9rem;font-weight:600}
+
+/* ── FAQ ── */
+.faq-section{padding:5rem 3rem;max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--white);
+  font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:600;
+  text-align:right;padding:1.3rem 0;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transition:color .2s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-arrow{transition:transform .3s;color:var(--gold);font-size:.8rem;flex-shrink:0}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;
+  color:var(--muted);line-height:1.8;font-size:.95rem;
+}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.3rem}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--deep);border-top:1px solid var(--border);
+  padding:4rem 3rem 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;margin-bottom:3rem;
+}
+.footer-brand .nav-logo{font-size:1.2rem;margin-bottom:1rem;display:inline-flex}
+.footer-brand p{color:var(--muted);font-size:.9rem;line-height:1.7;max-width:280px}
+.footer-col h4{
+  font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1.2rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col ul a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s}
+.footer-col ul a:hover{color:var(--white)}
+.footer-bottom{
+  padding-top:2rem;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--muted);font-size:.82rem;
+}
+.footer-socials{display:flex;gap:1rem}
+.social-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;cursor:pointer;transition:border-color .2s,background .2s;
+  text-decoration:none;color:var(--muted);
+}
+.social-btn:hover{border-color:var(--gold);background:rgba(200,169,110,.1);color:var(--gold)}
+
+/* ── PAYMENT METHODS ── */
+.payment-section{
+  padding:3rem;background:linear-gradient(to bottom,#0a0a1a,var(--void));
+  text-align:center;
+}
+.payment-title{
+  font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;
+  color:var(--muted);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.8rem;
+}
+.payment-methods{
+  display:flex;align-items:center;justify-content:center;
+  gap:1rem;flex-wrap:wrap;
+}
+.pay-badge{
+  display:flex;align-items:center;gap:.6rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.7rem 1.4rem;
+  font-size:.9rem;font-weight:700;color:var(--white);
+  transition:border-color .2s,transform .2s;cursor:default;
+}
+.pay-badge:hover{border-color:var(--gold);transform:translateY(-2px)}
+.pay-badge .pay-icon{font-size:1.4rem;line-height:1}
+.pay-badge.apple{background:linear-gradient(135deg,#1c1c1e,#2c2c2e);border-color:#3a3a3c}
+.pay-badge.stc{background:linear-gradient(135deg,#4a0066,#6a0099);border-color:#8000bb}
+.pay-badge.tabby{background:linear-gradient(135deg,#0d3d2b,#0a5c3f);border-color:#00c878}
+.pay-badge.bank{background:linear-gradient(135deg,#0a1a3a,#0d2a5a);border-color:#1a4a8a}
+.pay-badge.mada{background:linear-gradient(135deg,#00843d,#006630);border-color:#00a64d}
+.pay-badge.visa{background:linear-gradient(135deg,#0d1b6e,#1a2d9a);border-color:#2040c0}
+.pay-secure{
+  margin-top:1.2rem;display:flex;align-items:center;justify-content:center;
+  gap:.5rem;color:var(--muted);font-size:.8rem;
+}
+
+/* ── SECTION POSTER BANNER ── */
+.section-poster-banner{
+  position:relative;border-radius:16px;overflow:hidden;
+  height:220px;margin-bottom:2rem;cursor:pointer;
+  background:var(--card);border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s;
+}
+.section-poster-banner:hover{transform:scale(1.01);box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.section-poster-banner img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.section-poster-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,7,16,.95) 0%,rgba(7,7,16,.6) 50%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:2rem 2.5rem;
+}
+.spb-label{
+  font-size:.72rem;letter-spacing:3px;font-weight:700;
+  text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;
+}
+.spb-title{
+  font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;
+  line-height:1.2;margin-bottom:.7rem;max-width:400px;
+}
+.spb-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.spb-rating{color:var(--gold);font-weight:700;font-size:.95rem}
+.spb-year{color:var(--muted);font-size:.88rem}
+.spb-play{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;border-radius:6px;
+  padding:.6rem 1.4rem;font-family:'Tajawal',sans-serif;
+  font-size:.88rem;font-weight:800;cursor:pointer;margin-top:.9rem;
+  transition:transform .2s,box-shadow .2s;width:fit-content;
+}
+.spb-play:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,169,110,.4)}
+
+/* ── SEARCH PAGE ── */
+#searchSection{display:none;padding:3rem}
+.search-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2rem;
+}
+.close-search{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  border-radius:30px;padding:.4rem 1rem;cursor:pointer;
+  font-family:'Tajawal',sans-serif;font-size:.85rem;transition:all .2s;
+}
+.close-search:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ── LOAD MORE BUTTON ── */
+.load-more-wrap{display:flex;justify-content:center;margin-top:1.5rem}
+.btn-load-more{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);border-radius:30px;
+  padding:.6rem 1.8rem;font-family:'Tajawal',sans-serif;
+  font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .2s;letter-spacing:.5px;
+}
+.btn-load-more:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,169,110,.06)}
+.btn-load-more:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── MODAL TABS ── */
+.modal-tabs{
+  display:flex;gap:0;margin-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.modal-tab{
+  background:none;border:none;color:var(--muted);
+  font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;
+  padding:.75rem 1.5rem;cursor:pointer;position:relative;
+  transition:color .2s;
+}
+.modal-tab::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;
+  height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s;
+}
+.modal-tab.active{color:var(--gold)}
+.modal-tab.active::after{transform:scaleX(1)}
+.modal-tab:hover{color:var(--white)}
+
+.modal-panel{display:none}
+.modal-panel.active{display:block}
+
+/* Vidsrc iframe */
+.vidsrc-wrap{
+  width:100%;aspect-ratio:16/9;border-radius:10px;
+  overflow:hidden;background:#000;margin-bottom:1rem;
+  border:1px solid var(--border);
+}
+.vidsrc-wrap iframe{width:100%;height:100%;border:none;display:block}
+.vidsrc-notice{
+  font-size:.78rem;color:var(--muted);text-align:center;
+  padding:.5rem;line-height:1.6;
+}
+
+/* ── TERMS MODAL ── */
+.terms-overlay{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.terms-overlay.open{opacity:1;pointer-events:all}
+.terms-box{
+  background:var(--deep);border:1px solid var(--border);
+  border-radius:16px;max-width:820px;width:100%;
+  max-height:88vh;overflow-y:auto;
+  transform:translateY(30px);transition:transform .3s;
+}
+.terms-overlay.open .terms-box{transform:translateY(0)}
+.terms-header{
+  position:sticky;top:0;background:var(--deep);
+  padding:1.5rem 2rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  z-index:10;
+}
+.terms-header h2{
+  font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;
+  color:var(--gold);
+}
+.terms-close{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);border-radius:50%;width:36px;height:36px;
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.terms-close:hover{border-color:var(--danger);color:var(--danger)}
+.terms-body{padding:2rem}
+.terms-body h3{
+  font-family:'Cinzel',serif;font-size:1rem;font-weight:700;
+  color:var(--gold);margin:2rem 0 .7rem;letter-spacing:.5px;
+}
+.terms-body h3:first-child{margin-top:0}
+.terms-body p{color:var(--muted);line-height:1.85;font-size:.92rem;margin-bottom:.8rem}
+.terms-body ul{
+  color:var(--muted);font-size:.9rem;line-height:1.8;
+  padding-right:1.4rem;margin-bottom:.8rem;
+}
+.terms-nav{
+  display:flex;gap:.75rem;flex-wrap:wrap;
+  padding:.75rem 2rem;border-bottom:1px solid var(--border);
+}
+.terms-nav-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);border-radius:20px;
+  padding:.3rem .9rem;font-family:'Tajawal',sans-serif;
+  font-size:.8rem;cursor:pointer;transition:all .2s;
+}
+.terms-nav-btn:hover,.terms-nav-btn.active{border-color:var(--gold);color:var(--gold)}
+
+
+/* ── PAYMENT MODAL ── */
+.pay-overlay{
+  position:fixed;inset:0;z-index:700;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.pay-overlay.open{opacity:1;pointer-events:all}
+.pay-box{
+  background:var(--deep);border:1px solid var(--border);
+  border-radius:20px;max-width:520px;width:100%;
+  max-height:92vh;overflow-y:auto;
+  transform:translateY(30px) scale(.97);transition:transform .3s;
+}
+.pay-overlay.open .pay-box{transform:translateY(0) scale(1)}
+.pay-box-header{
+  padding:1.8rem 2rem 1.2rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.pay-box-header h3{
+  font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;
+}
+.pay-box-close{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);border-radius:50%;width:36px;height:36px;
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.pay-box-close:hover{border-color:var(--danger);color:var(--danger)}
+.pay-box-body{padding:1.8rem 2rem}
+.pay-plan-summary{
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,rgba(200,169,110,.08),rgba(59,46,255,.06));
+  border:1px solid rgba(200,169,110,.25);
+  border-radius:12px;padding:1rem 1.4rem;margin-bottom:1.8rem;
+}
+.pay-plan-name{font-weight:700;font-size:1rem;color:var(--white)}
+.pay-plan-price{
+  font-family:'Cinzel',serif;font-size:1.4rem;font-weight:700;color:var(--gold);
+}
+.pay-plan-period{font-size:.78rem;color:var(--muted);display:block;text-align:left}
+
+/* Payment method selector */
+.pay-method-label{
+  font-size:.78rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;
+  display:block;
+}
+.pay-methods-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;
+  margin-bottom:1.6rem;
+}
+.pay-method-btn{
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  background:var(--card);border:2px solid var(--border);
+  border-radius:12px;padding:.8rem .5rem;cursor:pointer;
+  transition:all .2s;font-family:'Tajawal',sans-serif;
+  font-size:.8rem;font-weight:700;color:var(--muted);
+}
+.pay-method-btn:hover{border-color:var(--gold);color:var(--white);background:rgba(200,169,110,.07)}
+.pay-method-btn.selected{border-color:var(--gold);color:var(--white);background:rgba(200,169,110,.1)}
+.pay-method-btn .pm-icon{font-size:1.5rem;line-height:1}
+.pay-method-btn.apple.selected{border-color:#fff;background:rgba(255,255,255,.07)}
+.pay-method-btn.mada.selected{border-color:#00c84d;background:rgba(0,200,77,.08)}
+.pay-method-btn.visa.selected{border-color:#4a6fff;background:rgba(74,111,255,.08)}
+
+/* Form fields */
+.pay-form-group{margin-bottom:1.2rem}
+.pay-form-group label{
+  display:block;font-size:.8rem;font-weight:700;
+  color:var(--muted);margin-bottom:.5rem;letter-spacing:.5px;
+}
+.pay-input{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:.75rem 1rem;
+  color:var(--white);font-family:'Tajawal',sans-serif;font-size:.95rem;
+  outline:none;transition:border-color .2s;
+}
+.pay-input:focus{border-color:var(--gold)}
+.pay-input::placeholder{color:var(--muted)}
+.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pay-secure-line{
+  display:flex;align-items:center;gap:.5rem;
+  color:var(--muted);font-size:.78rem;margin-bottom:1.4rem;
+}
+.pay-submit{
+  width:100%;padding:1rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;border:none;font-family:'Tajawal',sans-serif;
+  font-size:1.05rem;font-weight:800;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;letter-spacing:.5px;
+}
+.pay-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,169,110,.4)}
+.pay-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.pay-alt-methods{
+  border-top:1px solid var(--border);padding-top:1.4rem;margin-top:1.2rem;
+}
+.pay-stc-btn{
+  width:100%;padding:.85rem;border-radius:10px;
+  background:linear-gradient(135deg,#4a0066,#6a0099);
+  color:#fff;border:1px solid #8000bb;font-family:'Tajawal',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:opacity .2s;margin-bottom:.7rem;
+}
+.pay-stc-btn:hover{opacity:.85}
+.pay-tabby-btn{
+  width:100%;padding:.85rem;border-radius:10px;
+  background:linear-gradient(135deg,#0d3d2b,#0a5c3f);
+  color:#00e87a;border:1px solid #00c878;font-family:'Tajawal',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:opacity .2s;
+}
+.pay-tabby-btn:hover{opacity:.85}
+.pay-divider{
+  display:flex;align-items:center;gap:1rem;
+  color:var(--muted);font-size:.8rem;margin:1rem 0;
+}
+.pay-divider::before,.pay-divider::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+/* Card number input style */
+.card-input-wrap{position:relative}
+.card-input-wrap .card-icon{
+  position:absolute;left:1rem;top:50%;transform:translateY(-50%);
+  font-size:1.1rem;pointer-events:none;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .featured-grid{grid-template-columns:1fr 1fr}
+  .featured-main{grid-column:1/2}
+  .featured-sub:nth-child(2){grid-column:2}
+  .featured-sub:last-child{display:none}
+  .plans{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  #nav{padding:0 1.2rem}
+  .nav-center{display:none}
+  .hero-content{padding:0 1.5rem}
+  .hero-movies{display:none}
+  .section{padding:3rem 1.5rem}
+  .featured-section{padding:2rem 1.5rem}
+  .featured-grid{grid-template-columns:1fr}
+  .featured-main,.featured-sub{grid-column:auto}
+  .featured-sub:last-child{display:block}
+  .plans{grid-template-columns:1fr}
+  #pricing{padding:4rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .faq-section{padding:3rem 1.5rem}
+  #searchSection{padding:1.5rem}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="lighthouse-icon"></div>
+    <span style="color:var(--white);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:1px">سينما</span>&nbsp;<span style="color:var(--gold);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:1px">لايت هاوس</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#trending-sec" class="active">الرائج</a></li>
+    <li><a href="#toprated-sec">الأعلى تقييماً</a></li>
+    <li><a href="#arabic-sec">عربية</a></li>
+    <li><a href="#upcoming-sec">قادمة</a></li>
+    <li><a href="#pricing">الباقات</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن فيلم..."/>
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <button class="btn-sub" onclick="scrollTo('#pricing')">اشتراك</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-backdrop"></div>
+  <div class="beam"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">✦ بث عالي الجودة · أفلام بلا حدود</span>
+    <h1 class="hero-h1">
+      عالمك السينمائي<br/>
+      <span class="line2">في مكان واحد</span>
+    </h1>
+    <p class="hero-sub">آلاف الأفلام العالمية بجودة 4K، بدون إعلانات، على كل أجهزتك. انضم إلى أكثر من 200,000 مشترك.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn-primary">🍿 ابدأ مجاناً</a>
+      <a href="#trending-sec" class="btn-ghost">▶ تصفّح الأفلام</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" id="statMovies">---</span>
+        <span class="stat-lbl">فيلم متاح</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4K</span>
+        <span class="stat-lbl">جودة عرض</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">200K+</span>
+        <span class="stat-lbl">مشترك نشط</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-movies" id="heroFloatCards">
+    <div class="float-cards" id="floatCards">
+      <div class="float-card" id="fc1"></div>
+      <div class="float-card" id="fc2"></div>
+      <div class="float-card" id="fc3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured-section" id="featured-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">مُختارات المحررين</h2>
+      <span class="section-badge">مميز</span>
+    </div>
+  </div>
+  <div class="featured-grid" id="featuredGrid">
+    <div class="loader-wrap"><div class="spinner"></div></div>
+  </div>
+</section>
+
+<!-- GENRES -->
+<section class="section" style="padding-top:1rem;padding-bottom:0">
+  <div class="genres-scroll" id="genresList"></div>
+</section>
+
+<!-- TRENDING -->
+<section class="section" id="trending-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title" id="trendingTitle">الأكثر مشاهدةً</h2>
+      <span class="section-badge">🔥 رائج</span>
+    </div>
+    <a class="see-all" href="#" id="trendingMore">المزيد ◄</a>
+  </div>
+  <div class="section-poster-banner" id="trendingBanner" style="display:none" onclick="openModal(0)">
+    <img id="trendingBannerImg" src="" alt=""/>
+    <div class="section-poster-banner-overlay">
+      <span class="spb-label">🔥 الأكثر مشاهدة هذا الأسبوع</span>
+      <div class="spb-title" id="trendingBannerTitle"></div>
+      <div class="spb-meta">
+        <span class="spb-rating" id="trendingBannerRating"></span>
+        <span class="spb-year" id="trendingBannerYear"></span>
+      </div>
+      <button class="spb-play">▶ شاهد الآن</button>
+    </div>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="trendingRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('trendingRow','/trending/movie/week',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- TOP RATED -->
+<section class="section" id="toprated-sec" style="background:linear-gradient(to bottom,var(--void),#0c0c20,var(--void))">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">الأعلى تقييماً</h2>
+      <span class="section-badge">★ كلاسيك</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="section-poster-banner" id="topratedBanner" style="display:none" onclick="openModal(0)">
+    <img id="topratedBannerImg" src="" alt=""/>
+    <div class="section-poster-banner-overlay">
+      <span class="spb-label">★ الأعلى تقييماً على الإطلاق</span>
+      <div class="spb-title" id="topratedBannerTitle"></div>
+      <div class="spb-meta">
+        <span class="spb-rating" id="topratedBannerRating"></span>
+        <span class="spb-year" id="topratedBannerYear"></span>
+      </div>
+      <button class="spb-play">▶ شاهد الآن</button>
+    </div>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="topratedRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('topratedRow','/movie/top_rated',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- UPCOMING -->
+<section class="section" id="upcoming-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">قادمة قريباً</h2>
+      <span class="section-badge">🎬 جديد</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="section-poster-banner" id="upcomingBanner" style="display:none" onclick="openModal(0)">
+    <img id="upcomingBannerImg" src="" alt=""/>
+    <div class="section-poster-banner-overlay">
+      <span class="spb-label">🎬 قادم قريباً إلى سينما لايت هاوس</span>
+      <div class="spb-title" id="upcomingBannerTitle"></div>
+      <div class="spb-meta">
+        <span class="spb-rating" id="upcomingBannerRating"></span>
+        <span class="spb-year" id="upcomingBannerYear"></span>
+      </div>
+      <button class="spb-play">🔔 أشعرني عند الإطلاق</button>
+    </div>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="upcomingRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('upcomingRow','/movie/upcoming',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- ARABIC MOVIES -->
+<section class="section" id="arabic-sec" style="background:linear-gradient(to bottom,var(--void),#0e0b18,var(--void))">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">أفلام عربية</h2>
+      <span class="section-badge">🌙 عربي</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="arabicRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('arabicRow','/discover/movie?with_original_language=ar&sort_by=popularity.desc',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- DOCUMENTARY -->
+<section class="section" id="documentary-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">وثائقي</h2>
+      <span class="section-badge">🎥 حقيقي</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="documentaryRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('documentaryRow','/discover/movie?with_genres=99&sort_by=vote_average.desc&vote_count.gte=200',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- CRIME -->
+<section class="section" id="crime-sec" style="background:linear-gradient(to bottom,var(--void),#100d1a,var(--void))">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">جريمة وغموض</h2>
+      <span class="section-badge">🔍 إثارة</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="crimeRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('crimeRow','/discover/movie?with_genres=80&sort_by=popularity.desc',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- ADVENTURE -->
+<section class="section" id="adventure-sec">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">مغامرة وأكشن</h2>
+      <span class="section-badge">⚡ حماس</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="adventureRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('adventureRow','/discover/movie?with_genres=12,28&sort_by=popularity.desc',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- HISTORICAL -->
+<section class="section" id="historical-sec" style="background:linear-gradient(to bottom,var(--void),#0d0e18,var(--void))">
+  <div class="section-hd">
+    <div class="section-hd-left">
+      <h2 class="section-title">تاريخي وحرب</h2>
+      <span class="section-badge">⚔ ملاحم</span>
+    </div>
+    <a class="see-all" href="#">المزيد ◄</a>
+  </div>
+  <div class="row-wrap">
+    <div class="movies-row" id="historicalRow">
+      <div class="loader-wrap"><div class="spinner"></div></div>
+    </div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-load-more" onclick="loadMore('historicalRow','/discover/movie?with_genres=36,10752&sort_by=vote_average.desc&vote_count.gte=300',this)">⬇ تحميل المزيد</button>
+  </div>
+</section>
+
+<!-- SEARCH RESULTS -->
+<section id="searchSection">
+  <div class="search-header">
+    <h2 class="section-title">نتائج البحث عن: <span id="searchTerm" style="color:var(--gold)"></span></h2>
+    <button class="close-search" onclick="closeSearch()">✕ إغلاق</button>
+  </div>
+  <div class="movies-grid" id="searchGrid"></div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="pricing-eyebrow">✦ باقات الاشتراك</p>
+  <h2 class="pricing-title">اختر باقتك المثالية</h2>
+  <p class="pricing-sub">استمتع بأفضل الأفلام العالمية بجودة عالية وبسعر يناسبك</p>
+
+  <div class="pricing-toggle">
+    <span class="toggle-label active" id="lblMonth" onclick="setPricing('month')">شهري</span>
+    <div class="toggle-switch" id="pricingToggle" onclick="togglePricing()">
+      <div class="toggle-knob"></div>
+    </div>
+    <span class="toggle-label" id="lblYear" onclick="setPricing('year')">سنوي</span>
+    <span class="save-badge">وفّر 30%</span>
+  </div>
+
+  <div class="plans">
+    <!-- FREE -->
+    <div class="plan">
+      <div class="plan-name">مجاني</div>
+      <div class="plan-price">
+        <span class="plan-amount">0</span>
+        <span class="plan-currency">ر.س</span>
+        <span class="plan-period">/ دائماً</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included"><span class="feature-check yes">✓</span>تصفّح الأفلام والتفاصيل</li>
+        <li class="included"><span class="feature-check yes">✓</span>جودة حتى 720p</li>
+        <li class="included"><span class="feature-check yes">✓</span>جهاز واحد</li>
+        <li><span class="feature-check no">✕</span>بدون إعلانات</li>
+        <li><span class="feature-check no">✕</span>تحميل للمشاهدة أوفلاين</li>
+        <li><span class="feature-check no">✕</span>أفلام حصرية</li>
+      </ul>
+      <button class="plan-cta ghost" onclick="openPayModal('مجاني','0','دائماً')">ابدأ مجاناً</button>
+    </div>
+    <!-- PRO -->
+    <div class="plan featured-plan">
+      <div class="plan-badge">⭐ الأكثر شعبية</div>
+      <div class="plan-name">برو</div>
+      <div class="plan-price">
+        <span class="plan-amount" id="proPrice">39</span>
+        <span class="plan-currency">ر.س</span>
+        <span class="plan-period" id="proPeriod">/ شهر</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included"><span class="feature-check yes">✓</span>كل مزايا المجاني</li>
+        <li class="included"><span class="feature-check yes">✓</span>جودة Full HD 1080p</li>
+        <li class="included"><span class="feature-check yes">✓</span>جهازان في نفس الوقت</li>
+        <li class="included"><span class="feature-check yes">✓</span>بدون إعلانات</li>
+        <li class="included"><span class="feature-check yes">✓</span>تحميل 10 أفلام شهرياً</li>
+        <li><span class="feature-check no">✕</span>أفلام حصرية</li>
+      </ul>
+      <button class="plan-cta primary" onclick="openPayModal('برو', document.getElementById('proPrice').textContent, document.getElementById('proPeriod').textContent)">اشترك الآن — <span id="proBtn"></span></button>
+    </div>
+    <!-- ULTRA -->
+    <div class="plan">
+      <div class="plan-name">ألترا</div>
+      <div class="plan-price">
+        <span class="plan-amount" id="ultraPrice">79</span>
+        <span class="plan-currency">ر.س</span>
+        <span class="plan-period" id="ultraPeriod">/ شهر</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="included"><span class="feature-check yes">✓</span>كل مزايا برو</li>
+        <li class="included"><span class="feature-check yes">✓</span>جودة 4K HDR</li>
+        <li class="included"><span class="feature-check yes">✓</span>4 أجهزة في نفس الوقت</li>
+        <li class="included"><span class="feature-check yes">✓</span>تحميل غير محدود</li>
+        <li class="included"><span class="feature-check yes">✓</span>أفلام حصرية مبكرة</li>
+        <li class="included"><span class="feature-check yes">✓</span>دعم أولوي 24/7</li>
+      </ul>
+      <button class="plan-cta ghost" onclick="openPayModal('ألترا', document.getElementById('ultraPrice').textContent, document.getElementById('ultraPeriod').textContent)">اشترك الآن</button>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FAQ -->
+<section style="padding:2rem 0">
+  <div class="faq-section">
+    <div class="section-hd" style="justify-content:center;margin-bottom:2.5rem">
+      <h2 class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">
+        <div class="lighthouse-icon"></div>
+        <span style="color:var(--white);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800">سينما</span>&nbsp;<span style="color:var(--gold);font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:800">لايت هاوس</span>
+      </a>
+      <p>منصتك السينمائية الأولى في المنطقة. آلاف الأفلام بجودة عالية، متاحة في أي وقت وأي مكان.</p>
+    </div>
+    <div class="footer-col">
+      <h4>المنصة</h4>
+      <ul>
+        <li><a href="#">الأفلام</a></li>
+        <li><a href="#">الأعلى تقييماً</a></li>
+        <li><a href="#">القادمة</a></li>
+        <li><a href="#pricing">الباقات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">تواصل معنا</a></li>
+        <li><a href="#">وظائف</a></li>
+        <li><a href="#">المدونة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>قانوني</h4>
+      <ul>
+        <li><a href="#" onclick="openTerms('privacy');return false">سياسة الخصوصية</a></li>
+        <li><a href="#" onclick="openTerms('terms');return false">شروط الاستخدام</a></li>
+        <li><a href="#" onclick="openTerms('cookies');return false">سياسة الكوكيز</a></li>
+        <li><a href="#" onclick="openTerms('copyright');return false">حقوق الملكية</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 سينما لايت هاوس. جميع الحقوق محفوظة.</span>
+    <div class="footer-socials">
+      <a class="social-btn" href="#" title="تويتر">𝕏</a>
+      <a class="social-btn" href="#" title="انستقرام">📸</a>
+      <a class="social-btn" href="#" title="يوتيوب">▶</a>
+    </div>
+    <span>البيانات من TMDB</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleModalClick(event)">
+  <div class="modal-box" id="movieModal">
+    <div class="modal-inner-wrap">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <img class="modal-banner" id="modalBanner" src="" alt=""/>
+      <div class="modal-body">
+        <h2 class="modal-title" id="modalTitle">...</h2>
+        <div class="modal-badges" id="modalBadges"></div>
+        <!-- TABS -->
+        <div class="modal-tabs">
+          <button class="modal-tab active" onclick="switchTab('details',this)">📋 التفاصيل</button>
+          <button class="modal-tab" onclick="switchTab('trailer',this)">🎞 الإعلان</button>
+          <button class="modal-tab" onclick="switchTab('watch',this)">▶ مشاهدة</button>
+        </div>
+        <!-- PANEL: Details -->
+        <div class="modal-panel active" id="panel-details">
+          <p class="modal-overview" id="modalOverview"></p>
+        </div>
+        <!-- PANEL: Trailer -->
+        <div class="modal-panel" id="panel-trailer">
+          <div class="vidsrc-wrap" id="trailerWrap">
+            <div class="loader-wrap"><div class="spinner"></div></div>
+          </div>
+          <p class="vidsrc-notice">الإعلان الرسمي من YouTube عبر TMDB</p>
+        </div>
+        <!-- PANEL: Watch -->
+        <div class="modal-panel" id="panel-watch">
+          <div class="vidsrc-wrap" id="watchWrap">
+            <div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:1rem;color:var(--muted);padding:2rem;text-align:center">
+              <span style="font-size:2.5rem">▶</span>
+              <p>اضغط "تشغيل" لبدء المشاهدة</p>
+              <button class="btn-primary" style="font-size:.88rem;padding:.6rem 1.6rem" onclick="startWatch()">▶ شغّل الفيلم</button>
+            </div>
+          </div>
+          <p class="vidsrc-notice">⚠️ المحتوى يُقدَّم من خدمات بث خارجية. سينما لايت هاوس لا تتحمل مسؤولية المحتوى الخارجي.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-overlay" id="payOverlay" onclick="if(event.target===this)closePayModal()">
+  <div class="pay-box">
+    <div class="pay-box-header">
+      <h3>🔐 إتمام الاشتراك</h3>
+      <button class="pay-box-close" onclick="closePayModal()">✕</button>
+    </div>
+    <div class="pay-box-body">
+      <!-- Plan Summary -->
+      <div class="pay-plan-summary">
+        <div>
+          <div class="pay-plan-name">باقة <span id="payPlanName">برو</span></div>
+          <span class="pay-plan-period" id="payPlanPeriod">شهري</span>
+        </div>
+        <div class="pay-plan-price"><span id="payPlanPrice">39</span> ر.س</div>
+      </div>
+
+      <!-- Payment Methods -->
+      <span class="pay-method-label">اختر طريقة الدفع</span>
+      <div class="pay-methods-grid">
+        <button class="pay-method-btn apple selected" onclick="selectPayMethod('card',this)" id="pmApple">
+          <span class="pm-icon">💳</span>بطاقة
+        </button>
+        <button class="pay-method-btn mada" onclick="selectPayMethod('mada',this)" id="pmMada">
+          <span class="pm-icon">🟢</span>مدى
+        </button>
+        <button class="pay-method-btn visa" onclick="selectPayMethod('visa',this)" id="pmVisa">
+          <span class="pm-icon">💙</span>Visa
+        </button>
+      </div>
+
+      <!-- Card Form -->
+      <div id="payCardForm">
+        <div class="pay-form-group">
+          <label>الاسم على البطاقة</label>
+          <input class="pay-input" id="payName" type="text" placeholder="محمد أحمد"/>
+        </div>
+        <div class="pay-form-group">
+          <label>رقم البطاقة</label>
+          <div class="card-input-wrap">
+            <input class="pay-input" id="payCardNum" type="text" maxlength="19"
+              placeholder="•••• •••• •••• ••••" oninput="fmtCard(this)"/>
+            <span class="card-icon" id="cardTypeIcon">💳</span>
+          </div>
+        </div>
+        <div class="pay-row">
+          <div class="pay-form-group">
+            <label>تاريخ الانتهاء</label>
+            <input class="pay-input" id="payExpiry" type="text" maxlength="5"
+              placeholder="MM/YY" oninput="fmtExpiry(this)"/>
+          </div>
+          <div class="pay-form-group">
+            <label>CVV</label>
+            <input class="pay-input" id="payCvv" type="text" maxlength="4" placeholder="•••"/>
+          </div>
+        </div>
+        <div class="pay-form-group">
+          <label>البريد الإلكتروني</label>
+          <input class="pay-input" id="payEmail" type="email" placeholder="email@example.com"/>
+        </div>
+        <div class="pay-secure-line">
+          🔒 بياناتك مشفّرة بـ SSL 256-bit ولن تُحفظ على خوادمنا
+        </div>
+        <button class="pay-submit" id="paySubmitBtn" onclick="submitPayment()">
+          ✓ اشترك الآن وابدأ المشاهدة
+        </button>
+      </div>
+
+      <!-- Alternative methods divider -->
+      <div class="pay-alt-methods">
+        <div class="pay-divider">أو ادفع بـ</div>
+        <button class="pay-stc-btn" onclick="submitQuickPay('STC Pay')">
+          📱 ادفع بـ STC Pay
+        </button>
+        <button class="pay-tabby-btn" onclick="submitQuickPay('Tabby')">
+          ⚡ قسّط مع Tabby — بدون فوائد
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS MODAL -->
+<div class="terms-overlay" id="termsOverlay" onclick="if(event.target===this)closeTerms()">
+  <div class="terms-box">
+    <div class="terms-header">
+      <h2 id="termsTitle">شروط الاستخدام والحقوق</h2>
+      <button class="terms-close" onclick="closeTerms()">✕</button>
+    </div>
+    <div class="terms-nav">
+      <button class="terms-nav-btn active" onclick="showTermsSection('terms',this)">شروط الاستخدام</button>
+      <button class="terms-nav-btn" onclick="showTermsSection('privacy',this)">سياسة الخصوصية</button>
+      <button class="terms-nav-btn" onclick="showTermsSection('copyright',this)">حقوق الملكية</button>
+      <button class="terms-nav-btn" onclick="showTermsSection('cookies',this)">سياسة الكوكيز</button>
+    </div>
+    <div class="terms-body" id="termsBody">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<script>
+const API_KEY = '4f5f43495afcc67e9553f6a4f505d5b8';
+const BASE = 'https://api.themoviedb.org/3';
+const IMG = 'https://image.tmdb.org/t/p/';
+
+// Genres
+const GENRES = {
+  28:'أكشن',12:'مغامرة',16:'رسوم متحركة',35:'كوميدي',
+  80:'جريمة',18:'دراما',14:'فانتازيا',27:'رعب',
+  9648:'غموض',10749:'رومانسي',878:'خيال علمي',53:'إثارة',
+  37:'وسترن',10752:'حرب',99:'وثائقي',36:'تاريخي'
+};
+
+// Build genre pills
+const genresList = document.getElementById('genresList');
+Object.entries(GENRES).forEach(([id,name])=>{
+  const b = document.createElement('button');
+  b.className='genre-pill'; b.textContent=name;
+  b.onclick=()=>filterByGenre(id,name,b);
+  genresList.appendChild(b);
+});
+
+function buildUrl(endpoint, extra={}){
+  // Parse any existing query params out of the endpoint string
+  const qIdx = endpoint.indexOf('?');
+  const basePath = qIdx>=0 ? endpoint.slice(0,qIdx) : endpoint;
+  const existingParams = qIdx>=0 ? endpoint.slice(qIdx+1) : '';
+  const url = new URL(BASE + basePath);
+  if(existingParams){
+    existingParams.split('&').forEach(p=>{
+      const [k,v] = p.split('=');
+      if(k) url.searchParams.set(decodeURIComponent(k), decodeURIComponent(v||''));
+    });
+  }
+  url.searchParams.set('api_key', API_KEY);
+  url.searchParams.set('language', 'ar-SA');
+  Object.entries(extra).forEach(([k,v])=> url.searchParams.set(k,v));
+  return url.toString();
+}
+
+async function api(endpoint, extra={}){
+  const r = await fetch(buildUrl(endpoint, extra));
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+// ── PAGE TRACKING for load-more ──
+const rowPages = {};
+
+// ── CARDS ──
+function mkCard(m){
+  const poster = m.poster_path
+    ? `<img class="mcard-poster" src="${IMG}w342${m.poster_path}" alt="${m.title||m.name}" loading="lazy"/>`
+    : `<div class="mcard-poster-ph">🎬</div>`;
+  const year = (m.release_date||m.first_air_date||'').slice(0,4)||'—';
+  const rat = m.vote_average ? m.vote_average.toFixed(1) : '—';
+  return `
+    <div class="mcard" onclick="openModal(${m.id})">
+      ${poster}
+      <div class="mcard-overlay">
+        <div class="mcard-play">▶</div>
+      </div>
+      <div class="mcard-info">
+        <div class="mcard-title">${m.title||m.name}</div>
+        <div class="mcard-meta">
+          <span class="mcard-year">${year}</span>
+          <span class="mcard-rating">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            ${rat}
+          </span>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function loadRow(rowId, path){
+  const el = document.getElementById(rowId);
+  rowPages[rowId] = {path, page:1};
+  try{
+    const d = await api(path, {page:1});
+    el.innerHTML = d.results.slice(0,16).map(mkCard).join('');
+    // Populate section banner
+    const bannerMap = {
+      trendingRow:'trending',
+      topratedRow:'toprated',
+      upcomingRow:'upcoming'
+    };
+    const key = bannerMap[rowId];
+    if(key){
+      const featured = d.results.find(m=>m.backdrop_path) || d.results[0];
+      if(featured){
+        const banner = document.getElementById(`${key}Banner`);
+        const img = document.getElementById(`${key}BannerImg`);
+        const titleEl = document.getElementById(`${key}BannerTitle`);
+        const ratingEl = document.getElementById(`${key}BannerRating`);
+        const yearEl = document.getElementById(`${key}BannerYear`);
+        if(banner && img){
+          img.src = `${IMG}w1280${featured.backdrop_path||featured.poster_path}`;
+          img.alt = featured.title||featured.name||'';
+          if(titleEl) titleEl.textContent = featured.title||featured.name||'';
+          if(ratingEl) ratingEl.textContent = featured.vote_average ? `★ ${featured.vote_average.toFixed(1)} / 10` : '';
+          if(yearEl) yearEl.textContent = (featured.release_date||'').slice(0,4)||'';
+          banner.onclick = ()=>openModal(featured.id);
+          banner.style.display='block';
+        }
+      }
+    }
+  } catch{
+    el.innerHTML='<p style="color:var(--muted);padding:1rem">تعذّر التحميل</p>';
+  }
+}
+
+// ── LOAD MORE ──
+async function loadMore(rowId, basePath, btn){
+  const tracker = rowPages[rowId];
+  if(!tracker) return;
+  const nextPage = tracker.page + 1;
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري التحميل...';
+  try{
+    const d = await api(basePath, {page:nextPage});
+    const el = document.getElementById(rowId);
+    if(d.results && d.results.length){
+      el.innerHTML += d.results.slice(0,16).map(mkCard).join('');
+      tracker.page = nextPage;
+      if(nextPage >= (d.total_pages||10)){
+        btn.style.display='none';
+      }
+    }
+  } catch{
+    showToast('تعذّر تحميل المزيد', '✕');
+  } finally{
+    btn.disabled = false;
+    btn.textContent = '⬇ تحميل المزيد';
+  }
+}
+
+// ── FEATURED ──
+async function loadFeatured(){
+  const el = document.getElementById('featuredGrid');
+  try{
+    const d = await api('/movie/now_playing?page=1');
+    const movies = d.results.filter(m=>m.backdrop_path).slice(0,3);
+    const [main,...subs] = movies;
+    const mainYear = (main.release_date||'').slice(0,4);
+    const mainRat = main.vote_average ? main.vote_average.toFixed(1) : '';
+    let html = `
+      <div class="featured-main" onclick="openModal(${main.id})">
+        <img src="${IMG}w780${main.backdrop_path}" alt="${main.title}"/>
+        <div class="featured-main-overlay">
+          <h3 class="featured-main-title">${main.title}</h3>
+          <div class="featured-meta">
+            ${mainRat?`<span class="featured-rating">★ ${mainRat}</span>`:''}
+            ${mainYear?`<span class="featured-year">${mainYear}</span>`:''}
+          </div>
+          <button class="btn-primary" style="width:fit-content;font-size:.85rem;padding:.6rem 1.4rem">▶ التفاصيل</button>
+        </div>
+      </div>`;
+    subs.forEach(m=>{
+      const yr=(m.release_date||'').slice(0,4);
+      html+=`
+        <div class="featured-sub" onclick="openModal(${m.id})">
+          <img src="${IMG}w500${m.backdrop_path||m.poster_path}" alt="${m.title}"/>
+          <div class="featured-sub-overlay">
+            <div class="featured-sub-title">${m.title}</div>
+            <span style="color:var(--muted);font-size:.8rem">${yr} • ★${m.vote_average?m.vote_average.toFixed(1):''}</span>
+          </div>
+        </div>`;
+    });
+    el.innerHTML=html;
+  } catch{
+    el.innerHTML='<p style="color:var(--muted);padding:1rem">تعذّر تحميل المحتوى</p>';
+  }
+}
+
+// ── HERO FLOAT CARDS ──
+async function loadFloatCards(){
+  try{
+    const d = await api('/movie/popular?page=1');
+    const movies = d.results.filter(m=>m.poster_path).slice(0,3);
+    movies.forEach((m,i)=>{
+      const fc = document.getElementById(`fc${i+1}`);
+      if(fc){
+        fc.innerHTML=`<img src="${IMG}w342${m.poster_path}" alt="${m.title}" style="width:100%;height:100%;object-fit:cover;display:block"/>`;
+      }
+    });
+    document.getElementById('statMovies').textContent = '50K+';
+  } catch{}
+}
+
+// ── LOAD ALL ──
+loadFeatured();
+loadFloatCards();
+loadRow('trendingRow', '/trending/movie/week');
+loadRow('topratedRow', '/movie/top_rated');
+loadRow('upcomingRow', '/movie/upcoming');
+loadRow('arabicRow', '/discover/movie?with_original_language=ar&sort_by=popularity.desc');
+loadRow('documentaryRow', '/discover/movie?with_genres=99&sort_by=vote_average.desc&vote_count.gte=200');
+loadRow('crimeRow', '/discover/movie?with_genres=80&sort_by=popularity.desc');
+loadRow('adventureRow', '/discover/movie?with_genres=12,28&sort_by=popularity.desc');
+loadRow('historicalRow', '/discover/movie?with_genres=36,10752&sort_by=vote_average.desc&vote_count.gte=300');
+
+// ── FILTER BY GENRE ──
+async function filterByGenre(id,name,btn){
+  document.querySelectorAll('.genre-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('trendingTitle').textContent = `أفلام ${name}`;
+  document.getElementById('trendingRow').innerHTML='<div class="loader-wrap"><div class="spinner"></div></div>';
+  document.getElementById('trending-sec').scrollIntoView({behavior:'smooth'});
+  loadRow('trendingRow',`/discover/movie?with_genres=${id}&sort_by=popularity.desc`);
+}
+
+// ── SEARCH ──
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+async function doSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  if(!q) return;
+  document.getElementById('searchTerm').textContent = `"${q}"`;
+  const sec = document.getElementById('searchSection');
+  sec.style.display='block';
+  const grid = document.getElementById('searchGrid');
+  grid.innerHTML='<div class="loader-wrap"><div class="spinner"></div></div>';
+  sec.scrollIntoView({behavior:'smooth'});
+  try{
+    const d = await api(`/search/movie?query=${encodeURIComponent(q)}&page=1`);
+    grid.innerHTML = d.results.length ? d.results.slice(0,20).map(mkCard).join('') : '<p style="color:var(--muted);padding:2rem;grid-column:1/-1">لا توجد نتائج لهذا البحث.</p>';
+  } catch{
+    grid.innerHTML='<p style="color:var(--muted);padding:2rem;grid-column:1/-1">حدث خطأ في البحث.</p>';
+  }
+}
+function closeSearch(){
+  document.getElementById('searchSection').style.display='none';
+  document.getElementById('searchInput').value='';
+}
+
+// ── MODAL ──
+let currentMovieId = null;
+let currentTrailerKey = null;
+
+async function openModal(id){
+  currentMovieId = id;
+  currentTrailerKey = null;
+  const overlay = document.getElementById('modalOverlay');
+  document.getElementById('modalTitle').textContent='...';
+  document.getElementById('modalOverview').textContent='';
+  document.getElementById('modalBadges').innerHTML='';
+  document.getElementById('modalBanner').src='';
+  document.getElementById('trailerWrap').innerHTML='<div class="loader-wrap"><div class="spinner"></div></div>';
+  document.getElementById('watchWrap').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:1rem;color:var(--muted);padding:2rem;text-align:center"><span style="font-size:2.5rem">▶</span><p>اضغط "تشغيل" لبدء المشاهدة</p><button class="btn-primary" style="font-size:.88rem;padding:.6rem 1.6rem" onclick="startWatch()">▶ شغّل الفيلم</button></div>`;
+  // reset to details tab
+  switchTab('details', document.querySelector('.modal-tab'));
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  try{
+    const [m, videos] = await Promise.all([
+      api(`/movie/${id}`),
+      (async()=>{ const r=await fetch(buildUrl(`/movie/${id}/videos`,{language:'en-US'})); return r.json(); })()
+    ]);
+    document.getElementById('modalTitle').textContent = m.title;
+    if(m.backdrop_path) document.getElementById('modalBanner').src=`${IMG}w780${m.backdrop_path}`;
+    const badges=[];
+    if(m.vote_average) badges.push(`<span class="mbadge mbadge-gold">★ ${m.vote_average.toFixed(1)} / 10</span>`);
+    if(m.release_date) badges.push(`<span class="mbadge mbadge-dark">📅 ${m.release_date.slice(0,4)}</span>`);
+    if(m.runtime) badges.push(`<span class="mbadge mbadge-dark">⏱ ${m.runtime} دقيقة</span>`);
+    m.genres?.forEach(g=>badges.push(`<span class="mbadge mbadge-blue">${g.name}</span>`));
+    document.getElementById('modalBadges').innerHTML=badges.join('');
+    document.getElementById('modalOverview').textContent = m.overview || 'لا يوجد وصف متاح باللغة العربية.';
+    // Load trailer
+    const trailer = videos.results?.find(v=>v.type==='Trailer'&&v.site==='YouTube') || videos.results?.[0];
+    if(trailer){
+      currentTrailerKey = trailer.key;
+      document.getElementById('trailerWrap').innerHTML=`<iframe src="https://www.youtube.com/embed/${trailer.key}?autoplay=0" allowfullscreen allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+    } else {
+      document.getElementById('trailerWrap').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);flex-direction:column;gap:.8rem"><span style="font-size:2rem">🎞</span><p>لا يوجد إعلان متاح</p></div>`;
+    }
+  } catch{
+    document.getElementById('modalOverview').textContent='تعذّر تحميل التفاصيل.';
+  }
+}
+
+function startWatch(){
+  if(!currentMovieId) return;
+  document.getElementById('watchWrap').innerHTML=`<iframe src="https://vidsrc.to/embed/movie/${currentMovieId}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+}
+
+function switchTab(name, clickedBtn){
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.modal-panel').forEach(p=>p.classList.remove('active'));
+  // activate clicked tab
+  document.querySelectorAll('.modal-tab').forEach(t=>{
+    if(t.getAttribute('onclick')?.includes(`'${name}'`)) t.classList.add('active');
+  });
+  const panel = document.getElementById(`panel-${name}`);
+  if(panel) panel.classList.add('active');
+}
+
+function handleModalClick(e){ if(e.target===document.getElementById('modalOverlay')) closeModal(); }
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+  // Stop video
+  document.getElementById('trailerWrap').innerHTML='<div class="loader-wrap"><div class="spinner"></div></div>';
+  document.getElementById('watchWrap').innerHTML='';
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); closeTerms(); } });
+
+// ── PRICING TOGGLE ──
+let pricingMode = 'month';
+const prices = {month:{pro:39,ultra:79}, year:{pro:27,ultra:55}};
+function togglePricing(){
+  pricingMode = pricingMode==='month' ? 'year' : 'month';
+  setPricing(pricingMode);
+}
+function setPricing(mode){
+  pricingMode = mode;
+  document.getElementById('pricingToggle').className = 'toggle-switch' + (mode==='year'?' on':'');
+  document.getElementById('lblMonth').className = 'toggle-label' + (mode==='month'?' active':'');
+  document.getElementById('lblYear').className = 'toggle-label' + (mode==='year'?' active':'');
+  document.getElementById('proPrice').textContent = prices[mode].pro;
+  document.getElementById('ultraPrice').textContent = prices[mode].ultra;
+  const p = mode==='month'?'/ شهر':'/ شهر (مدفوع سنوياً)';
+  document.getElementById('proPeriod').textContent = p;
+  document.getElementById('ultraPeriod').textContent = p;
+}
+
+// ── FAQ ──
+const faqs = [
+  {q:'كيف أبدأ مشاهدة الأفلام؟',a:'سجّل حساباً مجانياً وابدأ التصفح فوراً. لمشاهدة الأفلام كاملةً اختر باقة مناسبة لك.'},
+  {q:'هل يمكنني إلغاء الاشتراك في أي وقت؟',a:'نعم، يمكنك إلغاء اشتراكك في أي وقت دون أي رسوم إضافية. يستمر الاشتراك حتى نهاية فترة الفوترة الحالية.'},
+  {q:'ما هي جودة الصورة المتاحة؟',a:'الباقة المجانية تدعم حتى 720p، باقة برو تصل لـ 1080p، وباقة ألترا تدعم 4K HDR كاملاً.'},
+  {q:'هل يمكن مشاهدة الأفلام بدون إنترنت؟',a:'نعم، يمكن لمشتركي باقة برو وألترا تحميل الأفلام للمشاهدة بدون إنترنت.'},
+  {q:'هل هناك تجربة مجانية؟',a:'نعم! نوفر 14 يوم تجريبي مجاني لباقة برو بدون الحاجة لبطاقة ائتمان.'},
+  {q:'ما وسائل الدفع المتاحة؟',a:'نقبل Apple Pay، مدى، Visa، Mastercard، STC Pay، تابي للتقسيط، والتحويل البنكي.'},
+  {q:'كيف أتواصل مع الدعم الفني؟',a:'يمكنك التواصل معنا عبر البريد الإلكتروني أو الواتساب. مشتركو باقة ألترا يحظون بأولوية في الرد خلال ساعة.'},
+];
+const faqList = document.getElementById('faqList');
+faqs.forEach((f,i)=>{
+  faqList.innerHTML+=`
+    <div class="faq-item" id="faq${i}">
+      <button class="faq-q" onclick="toggleFaq(${i})">${f.q}<span class="faq-arrow">▼</span></button>
+      <div class="faq-a">${f.a}</div>
+    </div>`;
+});
+function toggleFaq(i){
+  document.querySelectorAll('.faq-item').forEach((el,j)=>{ if(j!==i) el.classList.remove('open'); });
+  document.getElementById(`faq${i}`).classList.toggle('open');
+}
+
+// ── TERMS ──
+const termsContent = {
+  terms:{
+    title:'شروط الاستخدام',
+    html:`
+      <h3>١. قبول الشروط</h3>
+      <p>باستخدامك لمنصة سينما لايت هاوس، فإنك توافق على الالتزام بهذه الشروط والأحكام. إذا كنت لا توافق على هذه الشروط، يرجى عدم استخدام المنصة.</p>
+      <h3>٢. وصف الخدمة</h3>
+      <p>سينما لايت هاوس منصة بث رقمية توفر محتوى سينمائياً ومسلسلات لمشتركيها. تعمل المنصة باستخدام بيانات من قاعدة TMDB (The Movie Database) بموجب ترخيص رسمي.</p>
+      <h3>٣. حساب المستخدم</h3>
+      <p>أنت مسؤول عن الحفاظ على سرية بيانات حسابك. تلتزم بإخطارنا فوراً في حال اشتباهك بأي استخدام غير مصرح به لحسابك.</p>
+      <h3>٤. الاشتراك والدفع</h3>
+      <ul>
+        <li>يتجدد الاشتراك تلقائياً في نهاية كل دورة فوترة.</li>
+        <li>يمكنك إلغاء الاشتراك في أي وقت من إعدادات الحساب.</li>
+        <li>لا يحق استرداد رسوم الاشتراك عن الفترة المنقضية.</li>
+        <li>تخضع الأسعار للتغيير مع إشعار مسبق لا يقل عن 30 يوماً.</li>
+      </ul>
+      <h3>٥. الاستخدام المقبول</h3>
+      <p>يُحظر استخدام المنصة لأي غرض غير قانوني، أو مشاركة بيانات الحساب مع أطراف ثالثة، أو تسجيل المحتوى وإعادة توزيعه.</p>
+      <h3>٦. تحديد المسؤولية</h3>
+      <p>لا تتحمل سينما لايت هاوس مسؤولية المحتوى المقدَّم من خدمات بث خارجية مرتبطة بالمنصة. المحتوى الخارجي يخضع لشروط مزوديه.</p>
+      <h3>٧. تعديل الشروط</h3>
+      <p>نحتفظ بحق تعديل هذه الشروط في أي وقت. سيتم إخطارك بأي تغييرات جوهرية عبر البريد الإلكتروني المسجّل.</p>
+    `
+  },
+  privacy:{
+    title:'سياسة الخصوصية',
+    html:`
+      <h3>١. المعلومات التي نجمعها</h3>
+      <p>نجمع المعلومات التي تقدمها مباشرةً عند التسجيل (الاسم، البريد الإلكتروني، معلومات الدفع)، بالإضافة إلى بيانات الاستخدام وسجل المشاهدة لتحسين تجربتك.</p>
+      <h3>٢. كيف نستخدم معلوماتك</h3>
+      <ul>
+        <li>تشغيل وتحسين خدمات المنصة</li>
+        <li>تخصيص التوصيات والمحتوى</li>
+        <li>معالجة المدفوعات بأمان</li>
+        <li>إرسال إشعارات الخدمة والعروض (بموافقتك)</li>
+      </ul>
+      <h3>٣. مشاركة البيانات</h3>
+      <p>لا نبيع بياناتك الشخصية لأطراف ثالثة. قد نشارك بيانات مجهولة الهوية مع شركاء موثوقين لأغراض تحليلية فقط.</p>
+      <h3>٤. أمان البيانات</h3>
+      <p>نستخدم تشفير SSL/TLS لجميع البيانات المنقولة. بيانات الدفع تُعالَج عبر بوابات دفع معتمدة ولا تُخزَّن على خوادمنا.</p>
+      <h3>٥. حقوقك</h3>
+      <p>يحق لك الوصول إلى بياناتك وتصحيحها أو حذفها في أي وقت عبر إعدادات الحساب أو بالتواصل مع فريق الدعم.</p>
+      <h3>٦. الكوكيز</h3>
+      <p>نستخدم ملفات الكوكيز لتحسين أداء المنصة. يمكنك التحكم في إعداداتها من المتصفح. للمزيد راجع سياسة الكوكيز.</p>
+    `
+  },
+  copyright:{
+    title:'حقوق الملكية الفكرية',
+    html:`
+      <h3>١. حقوق المحتوى</h3>
+      <p>جميع الأفلام والمسلسلات المعروضة على المنصة محمية بموجب قوانين حقوق الملكية الفكرية الدولية. سينما لايت هاوس تعمل بموجب تراخيص رسمية مع الموزعين والاستوديوهات.</p>
+      <h3>٢. بيانات TMDB</h3>
+      <p>بيانات الأفلام والصور والمعلومات مقدَّمة من The Movie Database (TMDB). هذا المنتج يستخدم TMDB API لكنه غير معتمد أو مُصادَق عليه من TMDB.</p>
+      <h3>٣. الاستخدام المسموح</h3>
+      <ul>
+        <li>المشاهدة الشخصية غير التجارية فقط</li>
+        <li>لا يُسمح بتسجيل المحتوى أو إعادة بثه أو توزيعه</li>
+        <li>لا يُسمح بإزالة علامات الحقوق أو التعديل على المحتوى</li>
+      </ul>
+      <h3>٤. المحتوى الخارجي</h3>
+      <p>خدمة Vidsrc وروابط المشاهدة الخارجية تُقدَّم من مزودين مستقلين. سينما لايت هاوس لا تتحمل مسؤولية انتهاكات حقوق الملكية من قِبل هذه الخدمات.</p>
+      <h3>٥. إشعار DMCA</h3>
+      <p>إذا كنت تعتقد أن محتوى على المنصة ينتهك حقوقك، يرجى التواصل معنا عبر البريد الإلكتروني الرسمي مع تفاصيل المطالبة.</p>
+      <h3>٦. العلامة التجارية</h3>
+      <p>اسم "سينما لايت هاوس" وشعاره علامات تجارية مسجّلة. يُحظر استخدامها دون إذن كتابي مسبق.</p>
+    `
+  },
+  cookies:{
+    title:'سياسة الكوكيز',
+    html:`
+      <h3>١. ما هي الكوكيز؟</h3>
+      <p>الكوكيز ملفات نصية صغيرة تُخزَّن على جهازك عند زيارة موقعنا. تساعدنا في تذكر تفضيلاتك وتحسين أداء الموقع.</p>
+      <h3>٢. أنواع الكوكيز التي نستخدمها</h3>
+      <ul>
+        <li><strong>كوكيز ضرورية:</strong> لازمة لعمل الموقع الأساسي (تسجيل الدخول، جلسة المستخدم)</li>
+        <li><strong>كوكيز الأداء:</strong> لقياس وتحليل استخدام الموقع بشكل مجهول الهوية</li>
+        <li><strong>كوكيز التفضيلات:</strong> لحفظ إعداداتك مثل اللغة وجودة الفيديو</li>
+        <li><strong>كوكيز التسويق:</strong> لعرض إعلانات ذات صلة (بموافقتك)</li>
+      </ul>
+      <h3>٣. التحكم في الكوكيز</h3>
+      <p>يمكنك التحكم في الكوكيز من إعدادات متصفحك. تعطيل بعض الكوكيز قد يؤثر على تجربة استخدامك للمنصة.</p>
+      <h3>٤. مدة الاحتفاظ</h3>
+      <p>تنتهي صلاحية كوكيز الجلسة عند إغلاق المتصفح. الكوكيز الدائمة تبقى حتى 12 شهراً أو حتى تحذفها يدوياً.</p>
+      <h3>٥. موافقتك</h3>
+      <p>باستمرار استخدام موقعنا توافق على استخدامنا للكوكيز وفق هذه السياسة. يمكنك تغيير رأيك في أي وقت.</p>
+    `
+  }
+};
+
+function openTerms(section='terms'){
+  showTermsSection(section, null);
+  document.getElementById('termsOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeTerms(){
+  document.getElementById('termsOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function showTermsSection(key, btn){
+  const data = termsContent[key];
+  if(!data) return;
+  document.getElementById('termsTitle').textContent = data.title;
+  document.getElementById('termsBody').innerHTML = data.html;
+  document.querySelectorAll('.terms-nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.terms-nav-btn').forEach(b=>{
+      if(b.getAttribute('onclick')?.includes(`'${key}'`)) b.classList.add('active');
+    });
+  }
+}
+// Initialize terms
+showTermsSection('terms', null);
+
+
+// ── PAYMENT MODAL ──
+let selectedPayMethod = 'card';
+
+function openPayModal(planName, price, period){
+  document.getElementById('payPlanName').textContent = planName;
+  document.getElementById('payPlanPrice').textContent = price;
+  document.getElementById('payPlanPeriod').textContent = period.replace('/','').trim();
+  document.getElementById('payOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  // reset form
+  ['payName','payCardNum','payExpiry','payCvv','payEmail'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  selectedPayMethod='card';
+  document.querySelectorAll('.pay-method-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('pmApple').classList.add('selected');
+}
+
+function closePayModal(){
+  document.getElementById('payOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function selectPayMethod(method, btn){
+  selectedPayMethod = method;
+  document.querySelectorAll('.pay-method-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function fmtCard(inp){
+  let v = inp.value.replace(/\D/g,'').slice(0,16);
+  inp.value = v.replace(/(.{4})/g,'$1 ').trim();
+  // detect card type
+  const icon = document.getElementById('cardTypeIcon');
+  if(v.startsWith('4')) icon.textContent='💙'; // Visa
+  else if(v.startsWith('5')) icon.textContent='🟠'; // MC
+  else icon.textContent='💳';
+}
+
+function fmtExpiry(inp){
+  let v = inp.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>2) v = v.slice(0,2) + '/' + v.slice(2);
+  inp.value = v;
+}
+
+function validatePayForm(){
+  const name = document.getElementById('payName').value.trim();
+  const card = document.getElementById('payCardNum').value.replace(/\s/g,'');
+  const exp  = document.getElementById('payExpiry').value;
+  const cvv  = document.getElementById('payCvv').value;
+  const email= document.getElementById('payEmail').value.trim();
+  if(!name){ showToast('أدخل الاسم على البطاقة','⚠'); return false; }
+  if(card.length<16){ showToast('رقم البطاقة غير مكتمل','⚠'); return false; }
+  if(exp.length<5){ showToast('أدخل تاريخ الانتهاء','⚠'); return false; }
+  if(cvv.length<3){ showToast('أدخل رمز CVV','⚠'); return false; }
+  if(!email.includes('@')){ showToast('أدخل بريد إلكتروني صحيح','⚠'); return false; }
+  return true;
+}
+
+async function submitPayment(){
+  if(!validatePayForm()) return;
+  const btn = document.getElementById('paySubmitBtn');
+  btn.disabled=true;
+  btn.textContent='⏳ جاري المعالجة...';
+  await new Promise(r=>setTimeout(r,2200));
+  btn.disabled=false;
+  btn.textContent='✓ اشترك الآن وابدأ المشاهدة';
+  closePayModal();
+  showToast('🎉 تم الاشتراك بنجاح! مرحباً بك في سينما لايت هاوس','✓');
+}
+
+async function submitQuickPay(method){
+  closePayModal();
+  await new Promise(r=>setTimeout(r,400));
+  showToast(`⏳ جاري تحويلك إلى ${method}...`,'💳');
+}
+// ── TOAST ──
+function showToast(msg, icon='✓'){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastIcon').textContent=icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('nav');
+  nav.style.background = scrollY > 50
+    ? 'rgba(7,7,16,.97)'
+    : 'linear-gradient(to bottom,rgba(7,7,16,.97) 0%,rgba(7,7,16,.6) 80%,transparent 100%)';
+});
+
+function scrollTo(sel){ document.querySelector(sel)?.scrollIntoView({behavior:'smooth'}); }
+</script>
+</body>
+</html>
